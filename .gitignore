@@ -1,0 +1,9 @@
+.env
+target/
+node_modules/
+dist/
+.next/
+.idea/
+*.iml
+.DS_Store
+.claude/settings.local.json
