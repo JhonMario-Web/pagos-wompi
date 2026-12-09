@@ -1,0 +1,31 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: ms-soporte
+  config:
+    import: optional:file:../../.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5432/soporte
+    username: postgres
+    password: postgres
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3.2
+      embedding:
+        options:
+          model: nomic-embed-text
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 768
+app:
+  pedidos-url: http://localhost:8081
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

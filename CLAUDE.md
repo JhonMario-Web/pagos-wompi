@@ -6,7 +6,7 @@ El plan completo (arquitectura, ruta, los 21 issues con su paso a paso y las con
 
 ## Estado actual
 
-Fase 0 en curso: existen la estructura de carpetas, este archivo y `.claude/` (agentes y skills). Aún no se han generado los proyectos. Actualiza esta sección al cerrar cada issue.
+Fase 0 terminada (sin commit aún): infraestructura en Docker (puertos solo en 127.0.0.1), agregador Maven, lib-contratos vacía, los 4 ms-* generados (Spring Boot 4.1.3, Spring AI 2.0.3 en ms-soporte) y los 3 frontends (Angular 22, React 19 + Vite 8, Next 16). Los 21 issues existen en GitHub (#1–#21). Las pruebas `contextLoads` están con `@Disabled` hasta el issue 13. El PostgreSQL nativo del Mac (EDB) está desactivado para liberar el 5432. Siguiente: issue 1. Actualiza esta sección al cerrar cada issue.
 
 ## Estructura
 
@@ -55,7 +55,7 @@ TypeScript estricto sin `any`; la URL de la API sale de configuración; ningún 
 ```
 docker compose up -d                       # infraestructura
 cd backend && ./mvnw -q install -DskipTests # compilar todo
-cd backend && ./mvnw -pl ms-pagos verify    # pruebas de un servicio
+cd backend && ./mvnw -pl ms-pagos -am verify # pruebas de un servicio (-am compila también lib-contratos)
 ./scripts/wompi/enviar-evento.sh [TX] [ESTADO] [MONTO] [TS] [REF]   # evento firmado a ms-pagos
 ```
 

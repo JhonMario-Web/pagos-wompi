@@ -1,0 +1,25 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: ms-pedidos
+  config:
+    import: optional:file:../../.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pedidos
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: ${RABBITMQ_DEFAULT_USER:tienda}
+    password: ${RABBITMQ_DEFAULT_PASS:tienda}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
